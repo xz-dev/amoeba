@@ -161,3 +161,6 @@ static
 
 #vscode setting
 .vscode/
+
+# Local planning cache
+/PLAN/
