@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一次观察够用多久？ · Amoeba 研究原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#1d302e;font:17px/1.65 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:32px 18px}h1{font-size:clamp(28px,5vw,42px);line-height:1.25;margin:12px 0}h2{font-size:20px;margin:0 0 10px}p{margin:8px 0}section{border:1px solid #ced7d1;padding:18px;margin:18px 0;background:#fff;border-radius:14px}button,select{font:inherit;cursor:pointer;border:1px solid #116453;border-radius:8px;color:#104c40;background:white;padding:6px 12px;margin:4px 4px 4px 0}button:focus-visible,select:focus-visible{outline:3px solid #ad5519}button:hover,button[aria-pressed=true]{background:#105749;color:white}strong,.tag{color:#105749}small{font-size:14px}.tag{font:bold 14px ui-monospace,monospace;letter-spacing:.08em}table{width:100%;border-collapse:collapse;text-align:left;font-size:16px}td,th{border-bottom:1px solid #dae2dd;padding:8px}#verdict{font-size:22px;font-weight:700;color:#105749}#verdict.bad{color:#a03713}#trace{overflow-wrap:anywhere;font-family:monospace}summary{cursor:pointer}#step{background:#105749;color:white}#step:disabled{opacity:.6;cursor:default}label{display:inline-block}hr{border:0;border-top:1px solid #ced7d1;margin:14px 0}
+</style>
+<main><div class="tag">AMOEBA / 研究原型 · 全程离线</div>
+<h1>一次观察够用多久？</h1>
+<p>接手订单报表，只知道客户端内部会重试 0 到 3 次。要求最多发送 4 次，而且发送端先超时后成功时必须能恢复。以后同事调整内层预算，你看得到加减指令，看不到具体值。哪份交接记录还能指导你设置业务重试次数？</p>
+<section><h2>试三种交接</h2><div id="tabs"></div><p id="why"></p><button id="step"></button>
+<hr><label>初次模拟 <select id="probe"><option value="2">超时 → 成功</option><option value="3">超时 → 超时 → 成功</option></select></label> <label>外层完成 <select id="calls"></select> 次</label>
+<p><small>初次业务重试为 3。只模拟发送端响应。改变任一选项会重新开始。之后不再测量。</small></p></section>
+<section><h2>可以继续交给下一位维护者吗？</h2><div aria-live="polite"><div id="verdict"></div><p id="memo"></p><p id="trace"></p>
+<table><thead><tr><th>可能的内层重试</th><th>允许的业务重试</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><button id="minus">内层 −1</button><button id="plus">内层 +1</button><button id="reset">重置到初次观察</button></p>
+<small>按钮在 0 和 3 处截断。上表展示审计器保留的全部可能值；三态摘要只保留一个区间，可能比上表宽。</small></section>
+<details><summary>怎么算？</summary><p>两层独立计数、只有超时才继续。内层重试 c 次，业务重试 r 次，最坏发送 (r+1)(c+1) 次。要求该值在 2 到 4 之间。每行列出全部合规的 r，行与行取交集。</p><p>初测「超时、超时、成功」若只调用一次，记住区间 {2,3}，否则记住 {0,1}。以后每次加减就将区间平移一步，到两端停下。区间 {0,1} 建议重试 1 次，{1,2} 和 {2,3} 建议 0 次。若不知道发生了什么改动，停止沿用摘要。</p></details>
+</main>
+<script>
+const worlds=[0,1,2,3];
+const move=(c,d)=>Math.max(0,Math.min(3,c+d));
+const valid=(c,r)=>2<=(c+1)*(r+1)&&(c+1)*(r+1)<=4;
+function review(n,k,history){
+ let possible=worlds.filter(c=>Math.ceil(n/(1+c))===k);
+ let i=n===3?(k===1?2:0):null;
+ for(const d of history){
+  possible=[...new Set(possible.map(c=>move(c,d)))];
+  if(i!==null)i=Math.min(2,move(i,d));
+ }
+ const choices=possible.length?worlds.filter(r=>possible.every(c=>valid(c,r))):[];
+ return {possible,choices,i};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const examples=[['一条旧建议',2,1,[-1],'只用两项响应：现在可以关掉业务重试。内层减一次后，还能保证恢复吗？'],['保留一个区别',3,1,[-1,-1,1],'多给一次超时。观察三态摘要什么时候改变建议，什么时候只改变区间。'],['另一种初态',3,3,[1,1,-1],'初次观察已经认出配置。试着只用更粗的摘要，看看是否每一步仍能选对。']];
+let steps=[],selected=0;
+function render(){
+ const {possible,choices,i}=review(+$('probe').value,+$('calls').value,steps);
+ $('rows').innerHTML=possible.map(c=>`<tr><td>${c}</td><td>${worlds.filter(r=>valid(c,r)).join('、')}</td></tr>`).join('');
+ $('verdict').textContent=!possible.length?'记录与模型矛盾':choices.length?'共同可用的业务重试次数：'+choices.join('、'):'停止沿用：没有共同可行的业务预算';
+ $('verdict').className=choices.length?'':'bad';
+ $('memo').textContent=i===null?'这份短记录不能保证经受任意后续加减。':`三态摘要：{${i},${i+1}}。建议业务重试 ${i===0?1:0} 次。`;
+ $('trace').textContent='初测'+steps.map(d=>d===1?' → +1':' → −1').join('');
+ [...$('tabs').children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===selected)));
+ $('step').hidden=selected<0;
+ if(selected>=0){const e=examples[selected],d=e[3][steps.length];$('step').disabled=!d;$('step').textContent=d?`第 ${steps.length+1} 步：内层 ${d===1?'+1':'−1'}`:'演示完成，可继续自由调整';$('why').textContent=e[4]}
+ else $('why').textContent='自由试验：点击下方加减按钮，或点选任一场景重新开始。';
+}
+function populate(k){$('calls').replaceChildren(...worlds.slice(1,+$('probe').value+1).map(c=>new Option(c,c)));$('calls').value=k;steps=[];render()}
+function start(j){selected=j;const e=examples[j];$('probe').value=e[1];populate(e[2])}
+examples.forEach((e,j)=>{const b=document.createElement('button');b.textContent=e[0];b.onclick=()=>start(j);$('tabs').append(b)});
+$('step').onclick=()=>{steps.push(examples[selected][3][steps.length]);render()};
+$('probe').onchange=()=>{selected=-1;populate(1)};
+$('calls').onchange=()=>{selected=-1;steps=[];render()};
+$('reset').onclick=()=>{steps=[];render()};
+for(const [id,d] of [['plus',1],['minus',-1]])$(id).onclick=()=>{selected=-1;steps.push(d);render()};
+start(0);
+</script></html>
