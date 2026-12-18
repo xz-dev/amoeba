@@ -69,13 +69,13 @@ def test_retry():
 
     # Instantiate two independent copies of the actual loop, with a fresh inner budget.
     # Physical sends are simulated boundary calls. No packets are captured or sent.
-    inner = source[source.index('查询订单(月份, 剩余重试次数) {'):].replace('查询订单', '内层').replace('客户端.查询', '网络.发送')
+    inner = source[source.index('查询订单(月份, 超时最多重试) {'):].replace('查询订单', '内层').replace('客户端.查询', '网络.发送')
     budgets = range(4)
     streams = ['T' * t + final for t in range(16) for final in 'SD'] + ['T' * 16]
     traces = {}
     outer = {}
     for c in budgets:
-        program = compile_case(source.replace('客户端.查询(月份)', f'内层(月份, {c})') + '\n' + inner, '网络.发送')
+        program = compile_case(source.replace('客户端.查询(月份=月份)', f'内层(月份=月份, 超时最多重试={c})') + '\n' + inner, '网络.发送')
         for r, s in product(budgets, streams):
             trace = run(program, s, budget=r)
             cap = (r + 1) * (c + 1)

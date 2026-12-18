@@ -154,11 +154,11 @@ def actual_amoeba():
     from amoeba_core import analyze, simulate
     from amoeba_sdk import Environment
     text = (root / 'examples/retry/cases/orders.al').read_text()
-    inner = text[text.index('查询订单(月份, 剩余重试次数) {'):].replace('查询订单', '内层').replace('客户端.查询', '网络.发送')
+    inner = text[text.index('查询订单(月份, 超时最多重试) {'):].replace('查询订单', '内层').replace('客户端.查询', '网络.发送')
     env = Environment('demo', frozenset({'网络.发送'}), fields=frozenset({'超时'}))
     count = 0
     for c in range(8):
-        src = text.replace('客户端.查询(月份)', f'内层(月份, {c})') + '\n' + inner
+        src = text.replace('客户端.查询(月份=月份)', f'内层(月份=月份, 超时最多重试={c})') + '\n' + inner
         parsed, errors = parse(src, 'memory.al')
         assert not errors, errors
         a = analyze(parsed, env)

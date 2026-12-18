@@ -92,8 +92,13 @@ def allowed(threshold, caller):
     return answers
 
 
+def by_value(caller, amount, member, h):
+    # Python reads h[amount] before calling the predicate, even for a member.
+    return caller(member, h[amount])
+
+
 def forward(threshold, caller, h):
-    return all(caller(member, h[a]) == (member or a >= threshold) for a, member in contexts)
+    return all(by_value(caller, a, member, h) == (member or a >= threshold) for a, member in contexts)
 
 
 def delegate(member, answer):
@@ -121,3 +126,42 @@ mutant = {z: z > 120 for z in keys}
 assert all(mutant[z] in new[z] for z in changed)
 assert not forward(120, handle_member, mutant) and mutant[120] not in new[120]
 print('port checks: 2 callers × 2 rules × 16 tables; changed samples:', sorted(changed))
+
+
+# §4.3.1: use the same eight inputs, but also observe every lookup.
+class PriceTable:
+    def __init__(self):
+        self.calls = []
+
+    def __getitem__(self, amount):
+        self.calls.append(amount)
+        return amount >= 100
+
+
+eager = PriceTable()
+assert forward(100, handle_member, eager)
+assert eager.calls == [99, 99, 100, 100, 119, 119, 120, 120]
+
+
+def guarded(amount, member, h):
+    if member:
+        return True
+    return h[amount]
+
+
+short = PriceTable()
+for amount, member in contexts:
+    before = len(short.calls)
+    assert guarded(amount, member, short) == (member or amount >= 100)
+    assert short.calls[before:] == ([] if member else [amount])
+assert short.calls == [99, 100, 119, 120]
+print('same results; lookups before/after guarding:', len(eager.calls), len(short.calls))
+
+# Missing price data must not affect a member. Eager evaluation still fails.
+assert guarded(99, True, {}) is True
+try:
+    by_value(handle_member, 99, True, {})
+except KeyError as exc:
+    assert exc.args == (99,)
+else:
+    raise AssertionError('expected a lookup before the call')

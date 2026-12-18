@@ -52,7 +52,7 @@ F(w, b, t)   = min(t+1, b·w)            对 b 归纳
 
 ### 到底省了什么
 
-复算脚本从 `examples/retry/cases/orders.al`（`196ad67c11009701`）在内存中复制真实重试循环构造内层，用 Amoeba 前端、绑定和核心模拟器运行。另把同一个单层模拟器分两段组合，取得外层完成次数，交叉核对返回及发送数。没有把真实网络当作已测。`r,c∈0…3`，最多 16 次发送，只需 `T^j S`、`T^j D`（0≤j<16）及 `T^16` 共 33 个终止前缀；非超时后不再消费，故覆盖这个模型的可观察响应形状。16 组预算共 528 个情形均与公式相符。
+复算脚本从 `examples/retry/cases/orders.al`（原研究指纹 `196ad67c11009701`；1.3 具名调用版 `5cf2784eb1c64619`，详见[版本表](../README.md#版本与证据边界)）在内存中复制真实重试循环构造内层，用 Amoeba 前端、绑定和核心模拟器运行。另把同一个单层模拟器分两段组合，取得外层完成次数，交叉核对返回及发送数。没有把真实网络当作已测。`r,c∈0…3`，最多 16 次发送，只需 `T^j S`、`T^j D`（0≤j<16）及 `T^16` 共 33 个终止前缀；非超时后不再消费，故覆盖这个模型的可观察响应形状。16 组预算共 528 个情形均与公式相符。
 
 脚本在原始 `r=3` 下遍历同一批完整响应，按观察分组，再检查每组的合法答案交集。长度按提供的响应项数计，不把响应耗尽当作业务返回，不给实际成本或概率打分：
 
@@ -143,4 +143,4 @@ lean +leanprover/lean4:v4.36.0 "$d/Decisions.lean"
 python3 -B "$d/replay.py"
 ```
 
-Lean 文件只用 Init，审计 15 个定理，使用的公理至多为 `propext`、`Quot.sound`，没有 `sorryAx`。证明对象是上面定义的抽象模型和判据，不是 Python 实现到 Lean 的编译正确性。另运行仓库中 `tests/integration/test_simulation.py` 六项及 `examples/retry/cases/test_cases.py` 四项。复算脚本只做受控模拟和本机 AWK 独立执行，不对外发请求。
+Lean 文件只用 Init，审计 15 个定理，使用的公理至多为 `propext`、`Quot.sound`，没有 `sorryAx`。证明对象是上面定义的抽象模型和判据，不是 Python 实现到 Lean 的编译正确性。原研究另运行仓库中 `tests/integration/test_simulation.py` 六项及 `examples/retry/cases/test_cases.py` 四项。1.3 对具名调用版本重跑时分别为八项和四项。复算脚本只做受控模拟和本机 AWK 独立执行，不对外发请求。
