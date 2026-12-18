@@ -1,21 +1,120 @@
-MIT License
+Amoeba Reciprocal License 1.0 (ARL-1.0)
 
 Copyright (c) 2022 xz-dev
+Original Project: https://github.com/xz-dev/amoeba
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+"Amoeba" means the software and documentation released under this License
+by the Original Project. "Upstream" means xz-dev and the developers who
+maintain the Original Project. Maintaining a fork alone does not qualify.
+"You" means the individual or organization exercising rights under this
+License.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+A "Modified Project" is a modified version of Amoeba or any further
+derivative, including a project that incorporates copyright-protected code
+copied from Amoeba or a Modified Project. This covers the whole program or
+service that forms the derivative work, including its new code, not just
+the files that contain the changes. Renaming, moving or splitting the code
+does not remove these obligations.
+
+Independent works remain outside this License. A program, plugin or service
+does not become a Modified Project merely because it uses Amoeba or a
+Modified Project as a dependency, links to it statically or dynamically,
+calls it through an API or RPC, or runs alongside it. You may license such
+works and independent implementations of the same ideas as you choose.
+
+2. Permissions
+
+Subject to this License, each copyright holder grants you a worldwide,
+non-exclusive, royalty-free license to use, copy, modify, merge, publish,
+distribute, sell and host the covered work for any purpose, including
+commercial use. Section 5 governs relicensing.
+
+This License does not limit rights you have under applicable law or revoke
+rights already granted under the MIT License for earlier versions.
+Third-party material under separate terms remains subject to those terms.
+
+3. When you must provide source
+
+For each version of a Modified Project, you must provide its Source under
+Section 4 no later than the first of these events:
+
+  a. You distribute that version to a third party, in source or binary form.
+  b. You put that version to actual use, even if you distribute no copies.
+
+Actual use means any use beyond development, testing or evaluation. It
+includes personal use, internal use by an organization and providing a
+service over a network, whether paid or free. Distribution to a third party
+triggers the duty even if the purpose is testing. Section 5 also applies
+at relicensing.
+
+4. Source and recipients
+
+"Source" means the complete, preferred form of that version for making
+changes. It includes the code, build scripts and instructions needed to
+build, install and run the Modified Project. It does not include independent
+works, private keys, credentials or user data.
+
+Provide Source free of charge to Upstream and to each recipient and user of
+that version, including users of a network service. Give each new recipient
+or user access when they receive or start using that version. Deliver a
+copy or a working download link. For Upstream, you may deliver it to the
+Original Project's designated contact. Keep download links available while
+you use, distribute or serve that version and long enough for each recipient
+to retrieve the Source.
+
+Grant recipients the rights in Section 2 over your changes under this
+License or the terms permitted by Section 5. You must not restrict their
+right to redistribute the Source under the applicable license. If you keep
+ARL-1.0, you need not publish the Source to the general public.
+
+5. Relicensing and continuing reciprocity
+
+You may release a Modified Project under another open source license only
+if you meet all of these conditions:
+
+  a. At relicensing, make the complete Source freely available to everyone
+     without registration or individual approval. Keep it public while you
+     use, distribute or serve that version.
+  b. Anyone may use, modify and redistribute the work for any purpose under
+     the new terms, subject to the continuing obligations of this License.
+  c. The new terms must preserve and require all obligations of this License
+     for that version and every subsequent derivative, including this rule
+     for any further change of license.
+
+You may not offer alternative terms that bypass these obligations. If the
+other license conflicts with them, you may not use it for the Modified
+Project. Every downstream version under terms other than ARL-1.0 must meet
+the public Source requirement when Section 3 applies.
+
+6. Upstream rights
+
+For each version, when Section 3 or 5 first applies, you automatically
+grant Upstream a worldwide, perpetual, irrevocable, non-exclusive,
+royalty-free license to use, copy, modify and merge your changes into the
+Original Project and to publish, distribute and sublicense them as part of
+that project under ARL-1.0. Upstream need not notify you or obtain further
+permission. You retain your copyright. You must secure the rights needed to
+make this grant for changes you include but do not own.
+
+7. Notices and credit
+
+Keep this License, the Original Project URL above and all required copyright
+and license notices with every distributed copy and with the Source. If you
+operate a Modified Project as a network service, make those notices and
+instructions for obtaining the Source available to its users.
+
+Upstream must preserve legally required notices when using changes. No
+additional credit is required by default. Downstream authors may request
+attribution or an acknowledgement of their contribution.
+
+8. Warranty and liability
+
+TO THE EXTENT PERMITTED BY LAW, THE SOFTWARE AND DOCUMENTATION ARE PROVIDED
+"AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR DOCUMENTATION OR THEIR USE.
