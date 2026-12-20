@@ -1,0 +1,13 @@
+有限候选，不是合并许可。输入 0..2 及固定挑战，响应 TS/DD；未报告不代表安全。
+可拆候选 YardLog: [['CheckIn', 'PlanVisit'], ['PlanUnload', 'Unload']]，涉及写入的联系 [('Unload', 'PlanUnload', ['pallets']), ('CheckIn', 'PlanVisit', ['visits'])]，另查 []
+未分开 Bin: [['Hold', 'Receive']]，涉及写入的联系 [('Receive', 'Hold', ['free', 'held'])]，另查 []
+单用区域 Pick: ('Gap', 'Limit', 'Pick')；仅见静态直接调用
+单用区域 Dispatch: ('Dispatch', 'Supply')；仅见静态直接调用
+单用区域 Release: ('Draw', 'Release')；仅见静态直接调用
+候选 Pick@1 ≈ Dispatch@20：右键←左键 [{'demand': 'demand', 'stock': 'stock', 'reserve': 'reserve'}]；187 输入 × 2 响应；('Gap', 'Limit', 'Pick') / ('Dispatch', 'Supply')
+候选 Dispatch:21[348:384] ≈ Release:36[585:600]：右键←左键 [{'stock': 'stock', 'reserve': 'reserve'}, {'stock': 'reserve', 'reserve': 'stock'}]；121 输入 × 2 响应；只比片段
+候选 Supply@31 ≈ Release:36[585:600]：右键←左键 [{'stock': 'nearby', 'reserve': 'distant'}, {'stock': 'distant', 'reserve': 'nearby'}]；121 输入 × 2 响应；只比片段
+有限分工 Pick@1：内部共 2 位，3 种最优，示例 [(('stock', 'reserve'), 4)]
+有限分工 Dispatch@20：内部共 2 位，3 种最优，示例 [(('stock', 'reserve'), 4)]
+有限分工 Release@35：内部共 2 位，3 种最优，示例 [(('stock', 'reserve'), 4)]
+有限分工 Draw@40：内部共 2 位，3 种最优，示例 [(('available', 'ceiling'), 4)]
