@@ -1,5 +1,7 @@
 # Amoeba 研究记录与复算入口
 
+**按问题读：** [研究问题总表](QUESTIONS.md)把跨篇重复的问题合在一起，逐项记录解法、反例、适用条件和仍缺的证据。可从[证明是否答对了题](QUESTIONS.md#question)、[并发扣款为何终值全对却双报成功](QUESTIONS.md#concurrency)、[人和 Agent 会不会一起看错](QUESTIONS.md#people)读起。以后有新发现或旧判断被推翻，[在原问题下续记](QUESTIONS.md#update)。下文按研究沿革和篇次查原件。
+
 **设计 1.8。** [这一句，够不够拿去用？](13-use-assessment/REPORT.md) 同一句“满百免收”，能答复客服，能批准换掉计费程序吗？从[按用途采信](../amoeba-v1-design.md#110-这一句够不够拿去用)读到[沿关联复核](../amoeba-v1-design.md#841-代码改了哪一句需要重读)。拿[交接纸](13-use-assessment/CARD.md)试着遮住事实，再遮住人的选择，看哪一步该交给工具、AI 或有权决定的人。也可以倒过来试：[函数没改，哪句文档却过期了？](13-use-assessment/REPORT.md#drift) 想慢慢重读，另存了[《人和机器都会犯错，知识凭什么可以继续用？》](13-use-assessment/READING.md)，含哲学原文、工程先例和停止条件。
 
 **设计 1.7。** [没有人点名，先比较什么？](../amoeba-v1-design.md#36-没有人点名先比较什么) 先看[结构对照卡](12-structure-discovery/CARD.md)：哪三个定义和另两个定义在答同一道题？为什么两个试改都被原来的调用者否决？再读[第 12 篇](12-structure-discovery/REPORT.md)，看怎样从使用者反求分工，以及同答为什么仍可能交出独改权。要自己换稿，先选[复算环境](12-structure-discovery/REPLAY.md)；要接入工具，见[分工](../amoeba-v1-design.md#523-从一份稿到一张可撤回的建议)和[验收](../amoeba-v1-design.md#1022-怎样验收主动发现)。
