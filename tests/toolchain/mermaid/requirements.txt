@@ -1,0 +1,2 @@
+mermaid-graph==0.1.0 --hash=sha256:4de7ba6a593a83de0dbff426dd88e4d51fda5f3faca6fab10c5278a9317c5b79
+networkx==3.7 --hash=sha256:e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0

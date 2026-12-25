@@ -1,0 +1,11 @@
+{
+  "question": "只看普通单笔。按金额计费的比较与返回分别可能对应哪里？",
+  "regions": [
+    {"id": "门槛", "file": "fees.awk", "text": "$1 >= 100 { next }", "meaning": "满百时可能跳过本行"},
+    {"id": "费用", "file": "fees.awk", "text": "fee += 8", "meaning": "未跳过时可能增加 8 元"}
+  ],
+  "links": [
+    {"definition": "按金额计费", "regions": ["门槛", "费用"]},
+    {"definition": "订单费用", "call": "按金额计费", "regions": ["门槛", "费用"]}
+  ]
+}

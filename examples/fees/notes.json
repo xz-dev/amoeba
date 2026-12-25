@@ -1,0 +1,15 @@
+{
+  "question": "每行一个非负整数金额。满百是否含 100？遇到免收订单是否还处理下一行？",
+  "regions": [
+    {"file": "fees.awk", "text": "$1 >= 100 { next }", "structure": "比较紧接一个块", "meaning": "可能按每条记录决定是否跳过"},
+    {"file": "fees.awk", "text": "next", "meaning": "只跳过当前一行，还是终止整个批次？"},
+    {"file": "fees.awk", "text": "fee += 8", "meaning": "可能是逐行累加"},
+    {"file": "fees.awk", "text": "print fee + 0", "structure": "位于 END 块内"}
+  ],
+  "predictions": [
+    {"input": "99\n", "answers": {">= next": 8, ">= exit": 8, "> next": 8, "> exit": 8}},
+    {"input": "101\n", "answers": {">= next": 0, ">= exit": 0, "> next": 0, "> exit": 0}},
+    {"input": "100\n", "answers": {">= next": 0, ">= exit": 0, "> next": 8, "> exit": 8}},
+    {"input": "101\n99\n", "answers": {">= next": 8, ">= exit": 0, "> next": 8, "> exit": 0}}
+  ]
+}

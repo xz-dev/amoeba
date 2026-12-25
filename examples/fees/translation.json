@@ -1,0 +1,13 @@
+{
+  "question": "只看历史 > next 版本的单笔普通订单，入口接收一行非负整数元并输出一行运费。这里不检查多行、会员、溢出或支付事件。",
+  "regions": [
+    {"id":"金额", "file":"fees.awk", "text":"$1", "meaning":"一行一个金额，作为具名参数 金额。"},
+    {"id":"门槛", "file":"fees.awk", "text":"> 100", "meaning":"现状不含等号。工作稿补等号来自独立要求，不是从原件读出的事实。"},
+    {"id":"跳过", "file":"fees.awk", "text":"next", "meaning":"单笔下跳过本行收费，结合末尾输出推得返回 0。"},
+    {"id":"累计", "file":"fees.awk", "text":"fee += 8", "meaning":"单笔非免收时仅加一次，推得返回 8。"},
+    {"id":"结算", "file":"fees.awk", "text":"print fee + 0", "meaning":"对照标准输出中的整数元，不把分支位置当作实际命中。"}
+  ],
+  "links": [
+    {"definition":"运费", "regions":["金额", "门槛", "跳过", "累计", "结算"]}
+  ]
+}

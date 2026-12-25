@@ -1,0 +1,20 @@
+[
+  {"case":"Empty","kind":"boundary","input":{"规则":[],"封闭":[],"环境":0},"expected":"选中:"},
+  {"case":"Unsorted","kind":"normal","input":{"规则":[{"键":3,"来源":1,"开放":false,"覆盖":false},{"键":1,"来源":2,"开放":true,"覆盖":false}],"封闭":[],"环境":0},"expected":"选中:2,1"},
+  {"case":"Original","kind":"normal","input":{"规则":[{"键":2,"来源":3,"开放":false,"覆盖":false}],"封闭":[1],"环境":0},"expected":"选中:3"},
+  {"case":"OpenOverride","kind":"normal","input":{"规则":[{"键":2,"来源":1,"开放":true,"覆盖":false},{"键":1,"来源":3,"开放":false,"覆盖":false},{"键":2,"来源":2,"开放":false,"覆盖":true}],"封闭":[],"环境":0},"expected":"选中:3,2"},
+  {"case":"OverrideFirst","kind":"normal","input":{"规则":[{"键":2,"来源":2,"开放":false,"覆盖":true},{"键":1,"来源":3,"开放":false,"覆盖":false},{"键":2,"来源":1,"开放":true,"覆盖":false}],"封闭":[],"环境":0},"expected":"选中:3,2"},
+  {"case":"Unknown","kind":"boundary","input":{"规则":[{"键":1,"来源":1,"开放":true,"覆盖":true}],"封闭":[],"环境":0},"expected":"unknown_override"},
+  {"case":"Closed","kind":"boundary","input":{"规则":[{"键":2,"来源":2,"开放":false,"覆盖":false},{"键":2,"来源":1,"开放":true,"覆盖":true}],"封闭":[],"环境":1},"expected":"closed_rule"},
+  {"case":"TwoOriginals","kind":"boundary","input":{"规则":[{"键":1,"来源":2,"开放":true,"覆盖":false},{"键":1,"来源":1,"开放":false,"覆盖":false}],"封闭":[],"环境":0},"expected":"ambiguous_syntax"},
+  {"case":"TwoOverrides","kind":"boundary","input":{"规则":[{"键":3,"来源":2,"开放":false,"覆盖":true},{"键":3,"来源":1,"开放":false,"覆盖":true}],"封闭":[],"环境":0},"expected":"ambiguous_syntax"},
+  {"case":"Sealed","kind":"boundary","input":{"规则":[{"键":2,"来源":1,"开放":true,"覆盖":false}],"封闭":[2],"环境":0},"expected":"sealed_rule"},
+  {"case":"Switched","kind":"normal","input":{"规则":[{"键":1,"来源":2,"开放":false,"覆盖":false}],"封闭":[3,1],"环境":1},"expected":"选中:2"},
+  {"case":"SwitchedOverride","kind":"boundary","input":{"规则":[{"键":3,"来源":1,"开放":false,"覆盖":true}],"封闭":[3],"环境":1},"expected":"选中:1"},
+  {"case":"SwitchedMany","kind":"boundary","input":{"规则":[{"键":1,"来源":2,"开放":true,"覆盖":false},{"键":1,"来源":1,"开放":false,"覆盖":true}],"封闭":[1],"环境":1},"expected":"ambiguous_syntax"},
+  {"case":"FirstConflict","kind":"boundary","input":{"规则":[{"键":3,"来源":1,"开放":false,"覆盖":false},{"键":2,"来源":2,"开放":false,"覆盖":true}],"封闭":[3],"环境":0},"expected":"unknown_override"},
+  {"case":"InvalidKey","kind":"boundary","input":{"规则":[{"键":0,"来源":1,"开放":false,"覆盖":false}],"封闭":[],"环境":0},"expected":"ValueError"},
+  {"case":"InvalidOpened","kind":"boundary","input":{"规则":[{"键":1,"来源":1,"开放":1,"覆盖":false}],"封闭":[],"环境":0},"expected":"TypeError"},
+  {"case":"InvalidOverride","kind":"boundary","input":{"规则":[{"键":1,"来源":1,"开放":false,"覆盖":0}],"封闭":[],"环境":0},"expected":"TypeError"},
+  {"case":"BlankEnvironment","kind":"boundary","input":{"规则":[{"键":1,"来源":1,"开放":false,"覆盖":false}],"封闭":[1],"环境":2},"expected":"ValueError"}
+]

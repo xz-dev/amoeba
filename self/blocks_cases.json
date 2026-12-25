@@ -1,0 +1,14 @@
+[
+  {"case":"Capture","kind":"normal","input":{"外值":11,"内值":22,"嵌套":false,"占用":false,"越界":false},"expected":"值:11"},
+  {"case":"Shadow","kind":"normal","input":{"外值":11,"内值":22,"嵌套":true,"占用":false,"越界":false},"expected":"值:22"},
+  {"case":"Collision","kind":"boundary","input":{"外值":33,"内值":44,"嵌套":false,"占用":true,"越界":false},"expected":"值:33"},
+  {"case":"Escaped","kind":"boundary","input":{"外值":11,"内值":22,"嵌套":false,"占用":false,"越界":true},"expected":"读法不完整"},
+  {"case":"Ordered","kind":"normal","input":{"块数":2,"首键":2,"次键":1,"间隔":true,"映射偏移":0},"expected":"主(y){__块1() {x=(y) // 步\n return ((x))}\n值=用(乙=2, // 实参\n 甲=1, 动作=__块1) __块2() {return 值}\n return 用(动作=__块2)}"},
+  {"case":"Adjacent","kind":"normal","input":{"块数":1,"首键":0,"次键":0,"间隔":false,"映射偏移":0},"expected":"主(y){__块1() {x=y return \"字\"}\nreturn 用(动作=__块1)}"},
+  {"case":"Missing","kind":"boundary","input":{"块数":0,"首键":0,"次键":0,"间隔":false,"映射偏移":0},"expected":"没有块展开映射"},
+  {"case":"Damaged","kind":"boundary","input":{"块数":1,"首键":0,"次键":0,"间隔":false,"映射偏移":1},"expected":"块展开映射与原文不一致"},
+  {"case":"Overlap","kind":"boundary","input":{"区间":[{"起":14,"止":17,"值":1},{"起":14,"止":17,"值":1}],"原返回":[1,2]},"expected":"展开位置冲突或越界"},
+  {"case":"Mismatch","kind":"boundary","input":{"区间":[{"起":14,"止":17,"值":1},{"起":33,"止":36,"值":2}],"原返回":[]},"expected":"出厂读法与展开结构不一致"},
+  {"case":"Disjoint","kind":"normal","input":{"区间":[{"起":14,"止":17,"值":1},{"起":33,"止":36,"值":2}],"原返回":[1,2]},"expected":"返回:1,2"},
+  {"case":"Altered","kind":"boundary","input":{"区间":[{"起":14,"止":17,"值":1},{"起":33,"止":36,"值":2}],"原返回":[1,9]},"expected":"出厂读法与展开结构不一致"}
+]

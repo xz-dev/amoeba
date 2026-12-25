@@ -1,0 +1,16 @@
+[
+  {"case":"Success","kind":"normal","input":{"result":{"failed":false,"value":7},"fallback":{"failed":false,"value":29},"改绑":false},"expected":"failed=false,value=29"},
+  {"case":"Failure","kind":"normal","input":{"result":{"failed":true,"value":7},"fallback":{"failed":false,"value":29},"改绑":false},"expected":"failed=true,value=7"},
+  {"case":"Both","kind":"boundary","input":{"result":{"failed":true,"value":7},"fallback":{"failed":true,"value":29},"改绑":false},"expected":"failed=true,value=7"},
+  {"case":"Retarget","kind":"boundary","input":{"result":{"failed":true,"value":7},"fallback":{"failed":false,"value":29},"改绑":true},"expected":"failed=false,value=29"},
+  {"case":"SamePlain","kind":"normal","input":{"读法":1,"句形":0,"写法":0,"失败":true},"expected":"failed=true,value=7"},
+  {"case":"ConvertFailure","kind":"normal","input":{"读法":2,"句形":0,"写法":0,"失败":true},"expected":"convert(7)"},
+  {"case":"ConvertSuccess","kind":"boundary","input":{"读法":2,"句形":0,"写法":0,"失败":false},"expected":"failed=false,value=29"},
+  {"case":"PlainSame","kind":"normal","input":{"读法":0,"句形":1,"写法":1,"失败":true},"expected":"failed=true,value=7"},
+  {"case":"PlainConvert","kind":"normal","input":{"读法":0,"句形":2,"写法":2,"失败":true},"expected":"convert(7)"},
+  {"case":"PlainSuccess","kind":"boundary","input":{"读法":0,"句形":2,"写法":2,"失败":false},"expected":"failed=false,value=29"},
+  {"case":"SameMismatch","kind":"boundary","input":{"读法":0,"句形":1,"写法":2,"失败":true},"expected":"emit-rejected"},
+  {"case":"ConvertMismatch","kind":"boundary","input":{"读法":0,"句形":2,"写法":1,"失败":true},"expected":"emit-rejected"},
+  {"case":"PlainSuffix","kind":"boundary","input":{"读法":0,"句形":0,"写法":0,"失败":false},"expected":"read-rejected"},
+  {"case":"BareQuestion","kind":"boundary","input":{"读法":2,"句形":3,"写法":0,"失败":false},"expected":"read-rejected"}
+]

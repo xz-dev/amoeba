@@ -1,0 +1,16 @@
+{
+  "origin": "甲乙各 5，只显示甲。扣甲 3 后，重读甲应为 2；同一历史中再读乙，仍须为 5。重读甲的模拟响应为 S。",
+  "source": "accounts.al",
+  "baseline": {"accounts.al": "527fc91a01bd8761705de073eaf2e9a4ef5c55c42f01d29fb62e46039d526e8a"},
+  "cases": {
+    "甲": {"entry": "账户", "args": [true], "responses": []},
+    "同一历史": {"entry": "账户", "args": [false], "responses": ["S"]},
+    "乙": {"entry": "账户", "args": [false], "responses": ["S"]}
+  },
+  "expected": {
+    "甲": 2,
+    "同一历史": {"result": 5, "events": [{"name": "重读甲", "args": {"余额": 2}, "response": "S"}], "remaining": []},
+    "乙": 5
+  },
+  "preserve": ["乙"]
+}

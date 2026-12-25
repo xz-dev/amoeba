@@ -1,0 +1,18 @@
+{
+  "origin": "资源已取得。先读取，再关闭，各一次。读取成功返回 0，读取超时返回 1；若关闭超时，改为返回 2。只核两步已处理的结果、请求与余项。",
+  "source": "close.al",
+  "baseline": {"close.al": "267056e9db5f9516d725ca7c933149a6acabdfaf15833362203fb9dc5279ef92"},
+  "cases": {
+    "SS": {"entry": "处理", "args": [], "responses": ["S", "S"]},
+    "TS": {"entry": "处理", "args": [], "responses": ["T", "S"]},
+    "ST": {"entry": "处理", "args": [], "responses": ["S", "T"]},
+    "TT": {"entry": "处理", "args": [], "responses": ["T", "T"]}
+  },
+  "expected": {
+    "SS": {"result": 0, "events": [{"name":"读取", "args":{}, "response":"S"}, {"name":"关闭", "args":{}, "response":"S"}], "remaining": []},
+    "TS": {"result": 1, "events": [{"name":"读取", "args":{}, "response":"T"}, {"name":"关闭", "args":{}, "response":"S"}], "remaining": []},
+    "ST": {"result": 2, "events": [{"name":"读取", "args":{}, "response":"S"}, {"name":"关闭", "args":{}, "response":"T"}], "remaining": []},
+    "TT": {"result": 2, "events": [{"name":"读取", "args":{}, "response":"T"}, {"name":"关闭", "args":{}, "response":"T"}], "remaining": []}
+  },
+  "preserve": []
+}

@@ -1,0 +1,25 @@
+{
+  "source": "fees.al",
+  "document": "claims.md",
+  "uses": {
+    "客服": {
+      "purpose": "解释现行百元收费", "role": "current",
+      "quote": "现状：原稿对单笔 100 元收 0 元。",
+      "premise": "普通单笔，以元计", "minimum": "return",
+      "entry": "原稿", "args": {"金额": 100}, "expected": 0
+    },
+    "收费": {
+      "purpose": "核对已批准的要求", "role": "requirement",
+      "quote": "要求：原稿对单笔 100 元须收 0 元。",
+      "premise": "普通单笔，以元计", "minimum": "return",
+      "entry": "原稿", "args": {"金额": 100}, "expected": 0
+    },
+    "换稿": {
+      "purpose": "核对登记批次，不替其他渠道批准上线", "role": "comparison",
+      "quote": "换稿：所有登记入口上，两稿的整批总额相同。",
+      "premise": "只比本文件登记的总额", "minimum": "return",
+      "left": "旧总额", "right": "新总额",
+      "scope": {"范围：本文件中名字以“样本”结尾的全部顶层无参函数。": "样本"}
+    }
+  }
+}

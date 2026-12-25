@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amoeba-core"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["amoeba-sdk==0.1.0"]
+
+[project.entry-points."amoeba.services"]
+analyze = "amoeba_core:analyze"
+
+[tool.setuptools.package-data]
+amoeba_core = ["graph.al", "program.al"]

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amoeba-cli"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["amoeba-core==0.1.0", "amoeba-sdk==0.1.0", "amoeba-frontend==0.1.0", "amoeba-tools==0.1.0"]
+
+[project.entry-points."amoeba.tools"]
+default = "amoeba_cli:command"
+
+[project.entry-points."amoeba.readers"]
+scoped = "amoeba_language:read_document"
+
+[tool.setuptools]
+py-modules = ["amoeba_cli", "amoeba_session", "amoeba_replay", "amoeba_evidence", "amoeba_evolution", "amoeba_assess", "amoeba_recheck", "amoeba_format", "amoeba_pages", "amoeba_graph_edit", "amoeba_trial", "amoeba_program", "amoeba_language"]

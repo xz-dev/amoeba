@@ -1,0 +1,13 @@
+{
+  "question": "订单重试游标实际取得几项响应？下一次请求没有响应时，是否仍把它计为已返回？",
+  "regions": [
+    {"id": "取值", "file": "simulation.py", "text": "response = inputs[len(events)]"},
+    {"id": "记入", "file": "simulation.py", "text": "events.append(Event(node.name, node.span, observed, response, node.keys,"},
+    {"id": "耗尽", "file": "simulation.py", "text": "\n            raise _Stop(node, 'responses_exhausted')"},
+    {"id": "缺项序号", "file": "simulation.py", "text": "if self.error and self.error.code == 'responses_exhausted':\n            return len(self.events) + 1"}
+  ],
+  "links": [
+    {"definition": "下一项", "regions": ["取值", "记入", "耗尽", "缺项序号"]},
+    {"definition": "试跑", "regions": ["耗尽", "缺项序号"]}
+  ]
+}

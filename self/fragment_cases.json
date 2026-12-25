@@ -1,0 +1,21 @@
+[
+  {"case": "Plain", "input": "f(){return 1}", "expected": 13, "kind": "normal"},
+  {"case": "Nested", "input": "g(){if true{return 1}}", "expected": 22, "kind": "normal"},
+  {"case": "Unread", "input": "一(){return 1}§", "expected": 13, "kind": "boundary"},
+  {"case": "Comment", "input": "f(){//}\"\n}g(){}", "expected": 10, "kind": "normal"},
+  {"case": "Quoted", "input": "f(){return \"}\"}g(){}", "expected": 15, "kind": "normal"},
+  {"case": "Doubled", "input": "f(){return \"a\"\"}\n{//\"}g(){}", "expected": 22, "kind": "normal"},
+  {"case": "CRLF", "input": "f(){//}\r\n}g(){}", "expected": 10, "kind": "normal"},
+  {"case": "Recover", "expected_span": ["case.al", 4, 5], "input": "f(){§//}\r\"a\"\"}\"}g(){}", "expected": 16, "kind": "boundary"},
+  {"case": "Unclosed", "expected_span": ["case.al", 11, 12], "input": "f(){return \"}g(){}", "expected": 18, "kind": "boundary"},
+  {"case":"Qualified","input":{"路径":1,"别名":true,"多余":false},"expected":2,"kind":"normal"},
+  {"case":"ByName","input":{"路径":2,"别名":false,"多余":false},"expected":1,"kind":"normal"},
+  {"case":"Absolute","input":{"路径":0,"别名":true,"多余":false},"expected":0,"kind":"boundary"},
+  {"case":"Extra","input":{"路径":2,"别名":false,"多余":true},"expected":0,"kind":"boundary"},
+  {"case":"Declarations","input":{"声明":[1,2,3,4]},"expected":4,"kind":"normal"},
+  {"case":"Headings","input":{"行":[1,2,3,4,5,6]},"expected":2,"kind":"normal"},
+  {"case":"InnerSteps","input":{"行":[1,7,2,8,9,10]},"expected":2,"kind":"normal"},
+  {"case":"Positional","expected_span":["原",13,14],"input":{"类别":1,"各键":[]},"expected":1,"kind":"boundary"},
+  {"case":"RepeatedKey","expected_span":["原",11,12],"input":{"类别":2,"各键":[1,1]},"expected":2,"kind":"boundary"},
+  {"case":"Receiver","expected_span":["原",8,12],"input":{"类别":3,"各键":[3]},"expected":3,"kind":"boundary"}
+]

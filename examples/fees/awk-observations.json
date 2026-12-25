@@ -1,0 +1,39 @@
+{
+  "argv": ["/usr/bin/gawk", "--sandbox", "-f", "/input/fees.awk"],
+  "entry": "/input/fees.awk",
+  "probe": "stdout",
+  "hits": [],
+  "target": 1,
+  "definition": "整批费用",
+  "model_sha256": "dceb112fc56eb2f37ddd82d28b7e96589618c882a813114de9cb1cf305092f8d",
+  "model_utf8_bytes": [0, 182],
+  "cwd": "/input",
+  "gawk_sha256": "23ef8779c801ca1f0ff5dca5a066554332524cb79b41de5844cac0aabdec0d09",
+  "inputs": ["99\n", "101\n", "100\n", "101\n99\n"],
+  "variants": {
+    ">= next": {
+      "source_sha256": "96ce05df7045a69159c184aff8c57e604dbdfc6d33e1fbc3f63681ccf5d06146",
+      "binding": "af4d922a7c108c9b381435814cd87452c6fe1098b3344f1b9bce855ed43ccda7",
+      "exit_codes": [0, 0, 0, 0],
+      "stdout": ["8\n", "0\n", "0\n", "8\n"]
+    },
+    ">= exit": {
+      "source_sha256": "4b5428c8270239e5b22e1eb9f631f15a462d2d60f47f69961f618a8d97f9e697",
+      "binding": "618252ad6faa60ab32a5b3fa5d20439684ad53cee3924fdc8610230bd0d2cd9d",
+      "exit_codes": [0, 0, 0, 0],
+      "stdout": ["8\n", "0\n", "0\n", "0\n"]
+    },
+    "> next": {
+      "source_sha256": "4b8af1355f18c2b123519e5bdce97b6c223779e1a2e260ca125168a9942c5e0c",
+      "binding": "86ee8a1dd2d53a0911b7b8f01d4a7c3a0c815122eadfa6c14e3ca02bfae5680b",
+      "exit_codes": [0, 0, 0, 0],
+      "stdout": ["8\n", "0\n", "8\n", "8\n"]
+    },
+    "> exit": {
+      "source_sha256": "e36d5fc9be06d88c30a9b376ece2bd9108899b1a6275f8a30c7c1a0b96c84dca",
+      "binding": "07eef07b4f118368bf1238f7010367cda9e50264cd439a8a27f58a2e67af02be",
+      "exit_codes": [0, 0, 0, 0],
+      "stdout": ["8\n", "0\n", "8\n", "0\n"]
+    }
+  }
+}

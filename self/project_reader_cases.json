@@ -1,0 +1,15 @@
+[
+  {"case":"Local","kind":"normal","input":{"入口":[1,4],"候选":[],"规则":0,"甲":1},"expected":"ok;0;主;;"},
+  {"case":"Named","kind":"normal","input":{"入口":[2,4],"候选":[],"规则":0,"甲":1},"expected":"ok;0;库;库;"},
+  {"case":"Alias","kind":"normal","input":{"入口":[3,5],"候选":[],"规则":0,"甲":1},"expected":"ok;0;库;库;"},
+  {"case":"Late","kind":"boundary","input":{"入口":[4,2],"候选":[],"规则":0,"甲":1},"expected":"unknown_syntax;0;;;"},
+  {"case":"BareAlias","kind":"boundary","input":{"入口":[3,4],"候选":[],"规则":0,"甲":1},"expected":"unknown_syntax;0;;;"},
+  {"case":"Helper","kind":"normal","input":{"入口":[3,5],"候选":[1],"规则":1,"甲":1},"expected":"ok;0;库甲;库甲;"},
+  {"case":"UnusedBackEdge","kind":"boundary","input":{"入口":[2,4],"候选":[3],"规则":0,"甲":1},"expected":"ok;0;库;库主;"},
+  {"case":"BackEdge","kind":"boundary","input":{"入口":[2,4],"候选":[3],"规则":1,"甲":1},"expected":"import_error;0;;;"},
+  {"case":"TwoImports","kind":"boundary","input":{"入口":[2,4],"候选":[1,2],"规则":1,"甲":1},"expected":"ambiguous_syntax;16;;;库.al:0 (./甲.al)、库.al:21 (./乙.al)"},
+  {"case":"MixedSites","kind":"boundary","input":{"入口":[2,4],"候选":[1,4],"规则":1,"甲":1},"expected":"ambiguous_syntax;16;;;库.al:21、库.al:0 (./甲.al)"},
+  {"case":"Shadow","kind":"normal","input":{"入口":[2,4],"候选":[1],"规则":2,"甲":1},"expected":"ok;0;库;库甲;"},
+  {"case":"Private","kind":"boundary","input":{"入口":[2,4],"候选":[1],"规则":2,"甲":2},"expected":"private_name;0;;;"},
+  {"case":"Variable","kind":"boundary","input":{"入口":[2,4],"候选":[1],"规则":2,"甲":3},"expected":"missing_syntax_input;16;;;"}
+]

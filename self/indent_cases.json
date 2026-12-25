@@ -1,0 +1,18 @@
+[
+  {"case": "Normal", "kind": "normal", "input": " \tf():\n \t return 1", "expected": true},
+  {"case": "Boundary", "kind": "boundary", "input": " \tf():\n  \treturn 1", "expected": false},
+  {"case": "Sibling", "kind": "normal", "input": "f():\n  return 1\n  return 2", "expected": true},
+  {"case": "Dedent", "kind": "normal", "input": "f():\n  if true:\n    return 1\n  return 2", "expected": true},
+  {"case": "Intermediate", "kind": "boundary", "input": "f():\n  if true:\n    return 1\n   return 2", "expected": false},
+  {"case": "Mixed", "kind": "boundary", "input": "f():\n  return 1\n \treturn 2", "expected": false},
+  {"case": "Closing", "kind": "normal", "input": "f() { if true:\n  return 1 }", "expected": true},
+  {"case": "WrongParent", "kind": "boundary", "input": "  f():\n    return 1\n g() {}", "expected": false},
+  {"case": "EmptyBody", "kind": "boundary", "input": "f():", "expected": false},
+  {"case":"Alias","kind":"normal","input":{"类型位":false,"目标":1,"次数":1,"中缀":false,"元数":0},"expected":true},
+  {"case":"TypeJoin","kind":"normal","input":{"类型位":true,"目标":2,"次数":1,"中缀":false,"元数":0},"expected":true},
+  {"case":"Stop","kind":"boundary","input":{"类型位":false,"目标":2,"次数":1,"中缀":false,"元数":0},"expected":false},
+  {"case":"Infix","kind":"normal","input":{"类型位":false,"目标":1,"次数":1,"中缀":true,"元数":2},"expected":true},
+  {"case":"Duplicate","kind":"boundary","input":{"类型位":false,"目标":1,"次数":2,"中缀":false,"元数":0},"expected":false},
+  {"case":"InvalidTarget","kind":"boundary","input":{"类型位":false,"目标":0,"次数":1,"中缀":false,"元数":0},"expected":false},
+  {"case":"Unary","kind":"boundary","input":{"类型位":false,"目标":1,"次数":1,"中缀":true,"元数":1},"expected":false}
+]

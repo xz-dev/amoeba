@@ -1,0 +1,8 @@
+[
+  {"case": "Same", "kind": "normal", "input": {"model": 0, "actual": 0, "expected": 0}, "expected": "一致"},
+  {"case": "Common", "kind": "boundary", "input": {"model": 1, "actual": 1, "expected": 0}, "expected": "共同错误"},
+  {"case": "Model", "kind": "boundary", "input": {"model": 1, "actual": 0, "expected": 0}, "expected": "模型偏差"},
+  {"case": "Actual", "kind": "boundary", "input": {"model": 0, "actual": 1, "expected": 0}, "expected": "实现偏差"},
+  {"case": "Both", "kind": "boundary", "input": {"model": 1, "actual": 2, "expected": 0}, "expected": "双方分别偏差"},
+  {"case": "Missing", "kind": "boundary", "input": {"model": 0, "actual": 0}, "expected": "缺证"}
+]

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amoeba-tools"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["amoeba-sdk==0.1.0"]
+
+[project.optional-dependencies]
+lsp = ["pygls==2.1.1"]
+
+[project.scripts]
+amoeba = "amoeba_tools:main"

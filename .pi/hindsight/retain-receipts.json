@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "receipts": [
+    {
+      "createdAt": "2026-10-22T08:41:13.300Z",
+      "bankId": "pi",
+      "documentId": "pi-session:fc286e4fccec49ef",
+      "queueJobId": "86527462-fa57-4c17-aea8-24e9bfba4d33",
+      "updateMode": "append",
+      "source": "queue",
+      "context": "Pi coding session for repo \"amoeba\", session 2026-10-22T07-51-11-558Z_01a16297-b3c6-7080-b2d7-1126d5a22a93.jsonl",
+      "tags": [
+        "source:pi",
+        "harness:pi",
+        "project:github-com-xz-dev-amoeba",
+        "repo:amoeba-cf0e271b8240",
+        "session:fc286e4fccec49ef"
+      ],
+      "outcome": {
+        "itemsCount": 1,
+        "operations": 1
+      }
+    }
+  ]
+}

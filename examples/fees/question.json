@@ -1,0 +1,12 @@
+{
+  "origin": "普通订单，金额以非负整数元计。满 100 元免运费，否则收 8 元。",
+  "source": "current.al",
+  "baseline": {"current.al": "d9398d3a0b4874aab32537d7005f2b210f0710dfa7c57b1203fe95a967c0255b"},
+  "cases": {
+    "99":  {"entry": "运费", "args": [99],  "responses": []},
+    "100": {"entry": "运费", "args": [100], "responses": []},
+    "101": {"entry": "运费", "args": [101], "responses": []}
+  },
+  "expected": {"99": 8, "100": 0, "101": 0},
+  "preserve": ["99", "101"]
+}

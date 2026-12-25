@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amoeba-example-c"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["amoeba-sdk==0.1.0"]
+
+[project.entry-points."amoeba.derived"]
+same = "personal_c:read_personal"
+
+[tool.setuptools]
+py-modules = ["personal_c"]
